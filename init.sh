@@ -17,6 +17,11 @@ if [ ! -f headscale/config/config.yaml ]; then
   wget -qO headscale/config/config.yaml "https://raw.githubusercontent.com/juanfont/headscale/main/config-example.yaml"
   
   sed -i 's|db_path:.*|db_path: /var/lib/headscale/db.sqlite|' headscale/config/config.yaml
+  
+  # Remove keys deprecated/removed in headscale ≥0.28 (would cause crash)
+  sed -i '/^ephemeral_node_inactivity_timeout:/d' headscale/config/config.yaml
+  sed -i '/^randomize_client_port:/d' headscale/config/config.yaml
+  
   echo "✅ Headscale config downloaded."
 fi  
 
