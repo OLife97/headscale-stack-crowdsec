@@ -16,7 +16,7 @@ control server — secured by [CrowdSec](https://www.crowdsec.net) and reverse-p
 - **Push Notifications** — Real-time CrowdSec ban alerts via NTFY, Gotify, or any HTTP webhook
 - **Cloudflare DDNS** — Automatic public IP update via caddy-dynamicdns module
 - **OIDC Authentication** — Support for Google, Authentik, Keycloak, etc., with granular Access Control
-- **Version Pinning** — Define exactly which image tags to pull via `.env`
+- **Version Pinning** — Define exactly which image tags to pull via `.env`. Tested with **Headscale v0.29.0**<br>*Always check [CHANGELOG](https://github.com/juanfont/headscale/releases) before upgrading the pinned version — breaking config changes may occur.*
 - **Git-safe** — `.gitignore` is pre-configured to exclude all secrets and runtime data
 - **Automated init script** — Safely creates files, generates secrets, and downloads the GeoIP DB
 
